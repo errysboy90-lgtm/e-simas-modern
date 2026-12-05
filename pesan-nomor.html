@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Nomor Surat — e-Arsip</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    .form-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .surat-item {
+      background: rgba(20, 35, 80, 0.5);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-4);
+      position: relative;
+    }
+
+    .surat-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid rgba(30, 107, 255, 0.2);
+    }
+
+    .surat-item-number {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: var(--weight-semibold);
+      color: var(--cyan-primary);
+    }
+
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .remove-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .form-row-full {
+      margin-bottom: var(--space-4);
+    }
+
+    .add-more-btn {
+      width: 100%;
+      padding: var(--space-4);
+      background: rgba(25, 211, 255, 0.1);
+      border: 2px dashed var(--cyan-primary);
+      border-radius: var(--radius-lg);
+      color: var(--cyan-primary);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .add-more-btn:hover {
+      background: rgba(25, 211, 255, 0.2);
+      border-style: solid;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- SIDEBAR (sama seperti dashboard.html) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#sidebarGradient)" stroke="var(--cyan-primary)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="sidebarGradient" x1="20" y1="2" x2="20" y2="38">
+                  <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                  <stop offset="100%" stop-color="var(--blue-primary)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-brand-name">e-Arsip</div>
+            <div class="sidebar-tagline">Pusat Kendali Surat & Arsip</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="catat-cepat.html" class="nav-item">
+            <span class="nav-icon">⚡</span>
+            <span>Catat Cepat</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Surat</div>
+          <a href="surat-masuk.html" class="nav-item">
+            <span class="nav-icon">📨</span>
+            <span>Surat Masuk</span>
+          </a>
+          <a href="surat-keluar.html" class="nav-item">
+            <span class="nav-icon">📄</span>
+            <span>Surat Keluar</span>
+          </a>
+          <a href="pesan-nomor.html" class="nav-item active">
+            <span class="nav-icon">🔢</span>
+            <span>Pesan Nomor</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Pesan Nomor Surat</h1>
+        </div>
+        <div class="header-right">
+          <a href="dashboard.html" class="btn btn-secondary">← Kembali</a>
+        </div>
+      </header>
+
+      <div class="main-container">
+        <div class="form-container">
+          <!-- Alert -->
+          <div id="alertBox" class="alert hidden"></div>
+
+          <!-- Info Box -->
+          <div class="info-box" style="margin-bottom: 24px;">
+            <div class="info-icon">ℹ️</div>
+            <div>
+              <div class="info-title">Pesan Nomor Serentak</div>
+              <div class="info-text">
+                Nomor urut global per tahun (001, 002, 003...) dengan LockService anti-ganda. Maks 20 surat per batch.
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <form id="pesanNomorForm">
+            <div id="suratList">
+              <!-- Surat items akan di-generate oleh JS -->
+            </div>
+
+            <button type="button" class="add-more-btn" id="addMoreBtn" onclick="addSuratItem()">
+              <span style="font-size: 20px; margin-right: 8px;">➕</span>
+              Tambah Surat Lain
+            </button>
+
+            <div style="margin-top: 32px; display: flex; gap: 16px;">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn" style="flex: 1;">
+                <span id="btnText">Pesan Nomor →</span>
+                <span id="btnLoading" class="hidden">
+                  <span class="spinner"></span> Memproses...
+                </span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" onclick="window.location.href='dashboard.html'">
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pesan-nomor.js"></script>
+
+</body>
+</html>

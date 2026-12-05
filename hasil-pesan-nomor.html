@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pesan Nomor — e-Arsip</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    .result-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .result-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid rgba(30, 107, 255, 0.2);
+    }
+
+    .result-number {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nomor-surat {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: var(--weight-bold);
+      color: var(--cyan-primary);
+      margin-bottom: var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .perihal-text {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .qr-container {
+      display: flex;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .qr-code {
+      flex-shrink: 0;
+      background: white;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .qr-actions {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: rgba(20, 35, 80, 0.5);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-lg);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all var(--transition-base);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .action-btn:hover {
+      background: rgba(25, 211, 255, 0.1);
+      border-color: var(--cyan-primary);
+      transform: translateX(4px);
+    }
+
+    .action-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding-top: var(--space-5);
+      border-top: 1px solid rgba(30, 107, 255, 0.2);
+      font-size: 14px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      color: var(--text-primary);
+      font-weight: var(--weight-medium);
+    }
+
+    @media (max-width: 768px) {
+      .qr-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nomor-surat {
+        font-size: 20px;
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .sidebar,
+      .main-header,
+      .qr-actions,
+      .btn {
+        display: none !important;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .result-card {
+        border: 2px solid #333;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- SIDEBAR (sama seperti pesan-nomor.html) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#sidebarGradient)" stroke="var(--cyan-primary)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="sidebarGradient" x1="20" y1="2" x2="20" y2="38">
+                  <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                  <stop offset="100%" stop-color="var(--blue-primary)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-brand-name">e-Arsip</div>
+            <div class="sidebar-tagline">Pusat Kendali Surat & Arsip</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Surat</div>
+          <a href="surat-keluar.html" class="nav-item">
+            <span class="nav-icon">📄</span>
+            <span>Surat Keluar</span>
+          </a>
+          <a href="pesan-nomor.html" class="nav-item active">
+            <span class="nav-icon">🔢</span>
+            <span>Pesan Nomor</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Hasil Pesan Nomor</h1>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak Semua</button>
+          <a href="pesan-nomor.html" class="btn btn-primary">Pesan Lagi →</a>
+        </div>
+      </header>
+
+      <div class="main-container">
+        <div class="result-container">
+          <!-- Alert -->
+          <div id="alertBox" class="alert hidden"></div>
+
+          <!-- Loading -->
+          <div id="loadingState" class="animate-pulse">
+            <div class="skeleton" style="height: 300px; margin-bottom: 24px;"></div>
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+
+          <!-- Results (hidden initially) -->
+          <div id="resultsContainer" class="hidden">
+            <!-- Result cards akan di-generate oleh JS -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="margin-top: 32px; text-align: center;" class="hidden" id="actionButtons">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">Kembali ke Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/hasil-pesan-nomor.js"></script>
+
+</body>
+</html>

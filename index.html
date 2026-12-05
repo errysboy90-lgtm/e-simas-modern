@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="e-Arsip - Pusat Kendali Surat & Arsip Fisik untuk UMKM Pengadaan">
+  <title>e-Arsip — Pusat Kendali Surat & Arsip Fisik</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar glass-elevated">
+    <div class="container">
+      <div class="navbar-content">
+        <!-- Logo & Brand -->
+        <div class="navbar-brand">
+          <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#gradient1)" stroke="var(--cyan-primary)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="gradient1" x1="20" y1="2" x2="20" y2="38">
+                  <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                  <stop offset="100%" stop-color="var(--blue-primary)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">e-Arsip</div>
+            <div class="brand-tagline">Pusat Kendali Surat & Arsip Fisik</div>
+          </div>
+        </div>
+
+        <!-- Menu (Desktop) -->
+        <div class="navbar-menu" id="navMenu">
+          <a href="#beranda" class="nav-link">Beranda</a>
+          <a href="#modul" class="nav-link">Modul</a>
+          <a href="#keunggulan" class="nav-link">Keunggulan</a>
+          <a href="#layanan" class="nav-link">Layanan</a>
+          <a href="#pengguna" class="nav-link">Pengguna</a>
+          <a href="#akses" class="nav-link">Akses</a>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="login.html" class="btn btn-primary btn-rounded">
+          Masuk Sistem →
+        </a>
+
+        <!-- Hamburger (Mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left Column -->
+        <div class="hero-content">
+          <div class="eyebrow-badge">
+            • ARSIP TERKENDALI • TANPA SERVER BERBAYAR
+          </div>
+          <h1 class="hero-title">
+            Satu Pusat Kendali<br>
+            <span class="text-gradient">Surat & Arsip Fisik</span>
+          </h1>
+          <p class="hero-subtitle">
+            Kertas tetap menjadi dokumen resmi; sistem menjadi otaknya. e-Arsip memastikan setiap lembar bernomor, terlacak posisinya, terpantau tenggatnya, dan bisa ditemukan dalam hitungan detik.
+          </p>
+          <div class="hero-buttons">
+            <a href="login.html" class="btn btn-primary btn-lg">
+              Masuk ke Sistem →
+            </a>
+            <button class="btn btn-secondary btn-lg" onclick="alert('Video demo segera hadir')">
+              ▶ Lihat Alur Kerja
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="hero-visual">
+          <div class="hero-illustration">
+            <!-- Placeholder untuk ilustrasi 3D -->
+            <div class="illustration-placeholder">
+              <svg width="400" height="400" viewBox="0 0 400 400">
+                <circle cx="200" cy="200" r="150" fill="url(#heroGradient)" opacity="0.3"/>
+                <defs>
+                  <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                    <stop offset="100%" stop-color="var(--purple-accent)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- HUD Card -->
+          <div class="hud-card glass-card">
+            <div class="hud-header">
+              ✓ e-Arsip Terhubung <span class="status-dot"></span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-items">
+              <div class="hud-item">→ Penomoran Anti-Ganda <span class="text-cyan">✓ Aktif</span></div>
+              <div class="hud-item">→ Pelacak Posisi Fisik <span class="text-cyan">✓ Online</span></div>
+              <div class="hud-item">→ Radar Tenggat Aktif <span class="text-cyan">✓ 24/7</span></div>
+              <div class="hud-item">→ Bukti Drive & QR <span class="text-cyan">✓ Siap</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET OPERASIONAL -->
+  <section class="targets">
+    <div class="container">
+      <div class="targets-grid">
+        <div class="target-card glass-card">
+          <div class="target-icon target-icon-red">⊗</div>
+          <div class="target-number">0</div>
+          <div class="target-label">Nomor Ganda/Bolong</div>
+          <div class="target-desc">LockService mencegah bentrok</div>
+        </div>
+
+        <div class="target-card glass-card">
+          <div class="target-icon target-icon-cyan">🔍</div>
+          <div class="target-number">≤ 1 Mnt</div>
+          <div class="target-label">Cari Dokumen Fisik</div>
+          <div class="target-desc">Cari Kilat + kode lokasi</div>
+        </div>
+
+        <div class="target-card glass-card">
+          <div class="target-icon target-icon-green">✓</div>
+          <div class="target-number">≥ 95%</div>
+          <div class="target-label">Kelengkapan Berkas</div>
+          <div class="target-desc">Checklist digital real-time</div>
+        </div>
+
+        <div class="target-card glass-card">
+          <div class="target-icon target-icon-yellow">⏰</div>
+          <div class="target-number">H-90→H-7</div>
+          <div class="target-label">Radar & Legalitas</div>
+          <div class="target-desc">Pengingat otomatis bertahap</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODUL INTI -->
+  <section class="modules" id="modul">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Modul Inti e-Arsip</h2>
+        <p class="section-subtitle">Sistem Kendali Komprehensif untuk Administrasi</p>
+        <a href="#" class="section-link">Lihat Semua Modul →</a>
+      </div>
+
+      <div class="modules-grid">
+        <div class="module-card glass-card">
+          <div class="module-icon module-icon-cyan">📨</div>
+          <h3 class="module-title">Surat Masuk & Disposisi</h3>
+          <p class="module-desc">
+            Catat Cepat ≤ 30 detik dari HP, nomor agenda otomatis SM-2026-0001, tenggat masuk Radar, lampiran bukti.
+          </p>
+          <a href="#" class="module-link">Lihat Detail →</a>
+        </div>
+
+        <div class="module-card glass-card">
+          <div class="module-icon module-icon-blue">📄</div>
+          <h3 class="module-title">Surat Keluar & Barcode QR</h3>
+          <p class="module-desc">
+            Pesan nomor serentak urut global, salin nomor & PNG QR 400×400 px, siklus lengkap NOMOR_DIPESAN → DITERIMA → DIARSIPKAN.
+          </p>
+          <a href="#" class="module-link">Lihat Detail →</a>
+        </div>
+
+        <div class="module-card glass-card">
+          <div class="module-icon module-icon-purple">📋</div>
+          <h3 class="module-title">Paket Pengadaan & Kontrak</h3>
+          <p class="module-desc">
+            8 tahap siklus pengadaan, checklist berkas bawaan per tahap & termin, kontrak/SPK/PO tertaut, BAP & BAST.
+          </p>
+          <a href="#" class="module-link">Lihat Detail →</a>
+        </div>
+
+        <div class="module-card glass-card">
+          <div class="module-icon module-icon-pink">🗄️</div>
+          <h3 class="module-title">Arsip Fisik & Peminjaman</h3>
+          <p class="module-desc">
+            Kode lokasi Lemari/Rak/Box/Map, riwayat posisi append-only, pinjam bertenggat, opname dua kali setahun.
+          </p>
+          <a href="#" class="module-link">Lihat Detail →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Continue with other sections in next chunk due to length... -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="logo-small">
+              <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#gradient2)" stroke="var(--cyan-primary)" stroke-width="2"/>
+                <defs>
+                  <linearGradient id="gradient2" x1="20" y1="2" x2="20" y2="38">
+                    <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                    <stop offset="100%" stop-color="var(--blue-primary)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <div class="footer-brand-name">e-Arsip</div>
+              <div class="footer-tagline">Pusat Kendali Surat & Arsip Fisik</div>
+              <div class="footer-tech">Google Apps Script + Sheets + Drive</div>
+              <div class="footer-tech">Tanpa server berbayar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Tautan Cepat</h4>
+          <a href="#beranda" class="footer-link">Beranda</a>
+          <a href="#modul" class="footer-link">Modul Inti</a>
+          <a href="#keunggulan" class="footer-link">Keunggulan</a>
+          <a href="#akses" class="footer-link">Panduan Login</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Dukungan</h4>
+          <a href="#" class="footer-link">Dokumentasi</a>
+          <a href="#" class="footer-link">FAQ</a>
+          <a href="#" class="footer-link">Kontak Admin</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-cta-card glass-card">
+            <h4 class="footer-cta-title">Mulai Kerja Sekarang</h4>
+            <p class="footer-cta-desc">Akses dashboard internal</p>
+            <a href="login.html" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Masuk →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 e-Arsip. Internal UMKM Pengadaan Barang & Jasa.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/landing.js"></script>
+
+</body>
+</html>

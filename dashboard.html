@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — e-Arsip</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand -->
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#sidebarGradient)" stroke="var(--cyan-primary)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="sidebarGradient" x1="20" y1="2" x2="20" y2="38">
+                  <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                  <stop offset="100%" stop-color="var(--blue-primary)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-brand-name">e-Arsip</div>
+            <div class="sidebar-tagline">Pusat Kendali Surat & Arsip</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <!-- Main -->
+        <div class="nav-section">
+          <div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="catat-cepat.html" class="nav-item">
+            <span class="nav-icon">⚡</span>
+            <span>Catat Cepat</span>
+          </a>
+          <a href="radar-tenggat.html" class="nav-item">
+            <span class="nav-icon">🎯</span>
+            <span>Radar Tenggat</span>
+            <span class="nav-badge" id="tenggatBadge">0</span>
+          </a>
+        </div>
+
+        <!-- Surat -->
+        <div class="nav-section">
+          <div class="nav-section-title">Surat</div>
+          <a href="surat-masuk.html" class="nav-item">
+            <span class="nav-icon">📨</span>
+            <span>Surat Masuk</span>
+          </a>
+          <a href="surat-keluar.html" class="nav-item">
+            <span class="nav-icon">📄</span>
+            <span>Surat Keluar</span>
+          </a>
+          <a href="pesan-nomor.html" class="nav-item">
+            <span class="nav-icon">🔢</span>
+            <span>Pesan Nomor</span>
+          </a>
+        </div>
+
+        <!-- Paket & Arsip -->
+        <div class="nav-section">
+          <div class="nav-section-title">Paket & Arsip</div>
+          <a href="paket.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Paket Pengadaan</span>
+          </a>
+          <a href="kontrak.html" class="nav-item">
+            <span class="nav-icon">📑</span>
+            <span>Kontrak & BA</span>
+          </a>
+          <a href="arsip-fisik.html" class="nav-item">
+            <span class="nav-icon">🗄️</span>
+            <span>Arsip Fisik</span>
+          </a>
+        </div>
+
+        <!-- Lainnya -->
+        <div class="nav-section">
+          <div class="nav-section-title">Lainnya</div>
+          <a href="laporan.html" class="nav-item">
+            <span class="nav-icon">📈</span>
+            <span>Laporan</span>
+          </a>
+          <a href="pengaturan.html" class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span>Pengaturan</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- User Card -->
+      <div class="sidebar-footer">
+        <div class="user-card" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Super Admin</div>
+          </div>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <button class="header-btn" title="Notifikasi">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="notification-badge" id="notifBadge"></span>
+          </button>
+          <button class="header-btn" title="Refresh" onclick="refreshDashboard()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+          <button class="btn btn-primary btn-rounded" onclick="logout()">
+            Keluar →
+          </button>
+        </div>
+      </header>
+
+      <!-- Container -->
+      <div class="main-container">
+        <!-- Loading State -->
+        <div id="loadingState" class="animate-pulse">
+          <div class="kpi-grid">
+            <div class="skeleton" style="height: 140px;"></div>
+            <div class="skeleton" style="height: 140px;"></div>
+            <div class="skeleton" style="height: 140px;"></div>
+            <div class="skeleton" style="height: 140px;"></div>
+          </div>
+        </div>
+
+        <!-- Content (hidden initially) -->
+        <div id="dashboardContent" class="hidden">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <!-- Surat Masuk Bulan Ini -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <div class="kpi-icon">📨</div>
+                <div class="kpi-trend" id="kpiSuratMasukTrend">↑ 12%</div>
+              </div>
+              <div class="kpi-label">Surat Masuk Bulan Ini</div>
+              <div class="kpi-value" id="kpiSuratMasuk">0</div>
+              <div class="kpi-subtitle">Total tercatat</div>
+            </div>
+
+            <!-- Surat Keluar Menunggu -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <div class="kpi-icon">📄</div>
+                <div class="kpi-trend" id="kpiSuratKeluarTrend">3</div>
+              </div>
+              <div class="kpi-label">Surat Keluar Menunggu</div>
+              <div class="kpi-value" id="kpiSuratKeluar">0</div>
+              <div class="kpi-subtitle">Belum diarsipkan</div>
+            </div>
+
+            <!-- Paket Aktif -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <div class="kpi-icon">📋</div>
+                <div class="kpi-trend" id="kpiPaketTrend">5</div>
+              </div>
+              <div class="kpi-label">Paket Aktif</div>
+              <div class="kpi-value" id="kpiPaket">0</div>
+              <div class="kpi-subtitle">Sedang berjalan</div>
+            </div>
+
+            <!-- Tenggat Mendesak -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <div class="kpi-icon">⏰</div>
+                <div class="kpi-trend down" id="kpiTenggatTrend">!</div>
+              </div>
+              <div class="kpi-label">Tenggat Mendesak</div>
+              <div class="kpi-value" id="kpiTenggat">0</div>
+              <div class="kpi-subtitle">≤3 hari lagi</div>
+            </div>
+          </div>
+
+          <!-- Content Grid -->
+          <div class="content-grid">
+            <!-- Left Column: Recent Activities -->
+            <div>
+              <!-- Recent Surat Masuk -->
+              <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                  <h2 class="card-title">Surat Masuk Terbaru</h2>
+                  <a href="surat-masuk.html" class="card-action">Lihat Semua →</a>
+                </div>
+                <div id="recentSuratMasuk">
+                  <div class="skeleton" style="height: 60px; margin-bottom: 12px;"></div>
+                  <div class="skeleton" style="height: 60px; margin-bottom: 12px;"></div>
+                  <div class="skeleton" style="height: 60px;"></div>
+                </div>
+              </div>
+
+              <!-- Recent Surat Keluar -->
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Surat Keluar Terbaru</h2>
+                  <a href="surat-keluar.html" class="card-action">Lihat Semua →</a>
+                </div>
+                <div id="recentSuratKeluar">
+                  <div class="skeleton" style="height: 60px; margin-bottom: 12px;"></div>
+                  <div class="skeleton" style="height: 60px; margin-bottom: 12px;"></div>
+                  <div class="skeleton" style="height: 60px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Quick Actions -->
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Aksi Cepat</h2>
+                </div>
+                <div class="quick-actions">
+                  <a href="catat-cepat.html" class="quick-action-btn">
+                    <div class="quick-action-icon">⚡</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Catat Cepat</div>
+                      <div class="quick-action-desc">≤30 detik</div>
+                    </div>
+                  </a>
+
+                  <a href="pesan-nomor.html" class="quick-action-btn">
+                    <div class="quick-action-icon">🔢</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Pesan Nomor</div>
+                      <div class="quick-action-desc">Surat keluar</div>
+                    </div>
+                  </a>
+
+                  <a href="paket.html?action=new" class="quick-action-btn">
+                    <div class="quick-action-icon">➕</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Paket Baru</div>
+                      <div class="quick-action-desc">Pengadaan</div>
+                    </div>
+                  </a>
+
+                  <a href="radar-tenggat.html" class="quick-action-btn">
+                    <div class="quick-action-icon">🎯</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Radar Tenggat</div>
+                      <div class="quick-action-desc">Pantau deadline</div>
+                    </div>
+                  </a>
+
+                  <a href="arsip-fisik.html?action=search" class="quick-action-btn">
+                    <div class="quick-action-icon">🔍</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Cari Arsip</div>
+                      <div class="quick-action-desc">Lokasi fisik</div>
+                    </div>
+                  </a>
+
+                  <a href="laporan.html" class="quick-action-btn">
+                    <div class="quick-action-icon">📈</div>
+                    <div class="quick-action-text">
+                      <div class="quick-action-label">Laporan</div>
+                      <div class="quick-action-desc">Statistik & log</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

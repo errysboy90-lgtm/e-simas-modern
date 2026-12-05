@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Paket — e-Arsip</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <style>
+    .detail-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .detail-header {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .detail-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: var(--weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .detail-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(30, 107, 255, 0.2);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: var(--weight-medium);
+      color: var(--text-primary);
+    }
+
+    /* Progress Stepper */
+    .progress-stepper {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8) var(--space-6);
+      margin-bottom: var(--space-6);
+      overflow-x: auto;
+    }
+
+    .stepper-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: var(--weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-6);
+      text-align: center;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      min-width: 800px;
+    }
+
+    .stepper::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      background: rgba(30, 107, 255, 0.2);
+      z-index: 0;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(20, 35, 80, 0.5);
+      border: 2px solid rgba(30, 107, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--weight-semibold);
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: all var(--transition-base);
+    }
+
+    .step.active .step-circle {
+      background: linear-gradient(135deg, var(--cyan-primary), var(--blue-primary));
+      border-color: var(--cyan-primary);
+      color: white;
+      box-shadow: var(--glow-cyan);
+      transform: scale(1.1);
+    }
+
+    .step.completed .step-circle {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .step.failed .step-circle {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: var(--weight-medium);
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .step.active .step-label {
+      color: var(--cyan-primary);
+    }
+
+    /* Checklist */
+    .checklist-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid rgba(30, 107, 255, 0.2);
+    }
+
+    .checklist-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: var(--weight-semibold);
+      color: var(--text-primary);
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      max-width: 300px;
+      margin-left: var(--space-6);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(20, 35, 80, 0.5);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan-primary), var(--success));
+      border-radius: var(--radius-full);
+      transition: width var(--transition-base);
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: rgba(20, 35, 80, 0.3);
+      border: 1px solid rgba(30, 107, 255, 0.2);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-fast);
+    }
+
+    .checklist-item:hover {
+      background: rgba(20, 35, 80, 0.5);
+      border-color: var(--cyan-primary);
+    }
+
+    .checklist-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .checklist-content {
+      flex: 1;
+    }
+
+    .checklist-name {
+      font-size: 15px;
+      font-weight: var(--weight-medium);
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .checklist-catatan {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .checklist-status-select {
+      padding: 6px 12px;
+      background: rgba(20, 35, 80, 0.5);
+      border: 1px solid rgba(30, 107, 255, 0.3);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .stepper {
+        min-width: auto;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+
+      .stepper::before {
+        display: none;
+      }
+
+      .progress-bar-container {
+        max-width: none;
+        width: 100%;
+        margin-left: 0;
+        margin-top: var(--space-3);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L38 12L38 28L20 38L2 28L2 12L20 2Z" fill="url(#sidebarGradient)" stroke="var(--cyan-primary)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="sidebarGradient" x1="20" y1="2" x2="20" y2="38">
+                  <stop offset="0%" stop-color="var(--cyan-primary)"/>
+                  <stop offset="100%" stop-color="var(--blue-primary)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-brand-name">e-Arsip</div>
+            <div class="sidebar-tagline">Pusat Kendali Surat & Arsip</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Utama</div>
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Paket & Arsip</div>
+          <a href="paket.html" class="nav-item active">
+            <span class="nav-icon">📋</span>
+            <span>Paket Pengadaan</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Detail Paket</h1>
+        </div>
+        <div class="header-right">
+          <a href="paket.html" class="btn btn-secondary">← Kembali</a>
+        </div>
+      </header>
+
+      <div class="main-container">
+        <div class="detail-container">
+          <!-- Alert -->
+          <div id="alertBox" class="alert hidden"></div>
+
+          <!-- Loading -->
+          <div id="loadingState" class="animate-pulse">
+            <div class="skeleton" style="height: 200px; margin-bottom: 24px;"></div>
+            <div class="skeleton" style="height: 150px; margin-bottom: 24px;"></div>
+            <div class="skeleton" style="height: 300px;"></div>
+          </div>
+
+          <!-- Content -->
+          <div id="detailContent" class="hidden">
+            <!-- Header Paket -->
+            <div class="detail-header">
+              <div class="detail-title" id="paketNama">-</div>
+              <div class="detail-subtitle" id="paketKode">-</div>
+              <div class="detail-meta">
+                <div class="meta-item">
+                  <div class="meta-label">Pemilik Pekerjaan</div>
+                  <div class="meta-value" id="paketPemilik">-</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">Nilai Paket</div>
+                  <div class="meta-value" id="paketNilai">-</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">PIC Internal</div>
+                  <div class="meta-value" id="paketPIC">-</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">Tanggal Mulai</div>
+                  <div class="meta-value" id="paketTanggal">-</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Stepper -->
+            <div class="progress-stepper">
+              <div class="stepper-title">Progress Tahapan Paket</div>
+              <div class="stepper" id="stepper">
+                <!-- Steps akan di-generate oleh JS -->
+              </div>
+            </div>
+
+            <!-- Checklist Berkas -->
+            <div class="checklist-card">
+              <div class="checklist-header">
+                <h2 class="checklist-title">Checklist Berkas</h2>
+                <div class="progress-bar-container">
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                  </div>
+                  <div class="progress-text" id="progressText">0%</div>
+                </div>
+              </div>
+              <div class="checklist-items" id="checklistItems">
+                <!-- Items akan di-generate oleh JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/detail-paket.js"></script>
+
+</body>
+</html>
